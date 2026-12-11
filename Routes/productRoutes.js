@@ -1,6 +1,8 @@
 const express = require("express")
 const router = express.Router()
 const multer = require("multer")
+const path = require("path");
+const fs = require("fs");
 
 const PRODUCT = require("../Models/productSchema")
 const {jwttoken} = require("../Jwt/Jwt")
@@ -8,15 +10,20 @@ const adminmidlewear = require("../Middlewear/adminmidlewear")
 const updatemidlewear = require("../Middlewear/updatemidlewear")
 const deletemidlewear = require("../Middlewear/deletemidlewear")
 
+const uploadDir = path.join(__dirname, "..", "uploads");
+
+fs.mkdirSync(uploadDir, { recursive: true });
+
 const storage = multer.diskStorage({
-   destination:(req , file , cb)=>{
-        cb(null , "uploads/" )
-   },
-   filename:(req , file , cb)=>{
-     cb(null , Date.now()+"-"+file.originalname)
-   }
-})
-const uploads = multer({storage})
+  destination: (req, file, cb) => {
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + "-" + file.originalname);
+  }
+});
+
+const uploads = multer({ storage });
 
 router.post("/addproduct" , jwttoken, adminmidlewear , uploads.single("image"), async(req , res)=>{
   try{
@@ -111,5 +118,21 @@ router.get("/viewproduct" , async(req , res)=>{
     error:error.message
   })   
  }
+})
+router.post("/category",async(req , res)=>{
+  try {
+    const {category} = req.body
+    const response = await PRODUCT.find({category})
+    if(!response){
+      return res.status(404).json({message:"not found"})
+    }
+    res.status(200).json({message:"product founds :",
+      response:response
+    })
+  } catch (error) {
+     res.status(500).json({message:"internall server error :",
+      error:error.message
+    })
+  }
 })
 module.exports = router

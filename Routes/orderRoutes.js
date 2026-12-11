@@ -3,45 +3,43 @@ const router = express.Router()
 
 const ORDER = require("../Models/orderSchema")
 const PRODUCT = require("../Models/productSchema")
-const {jwttoken} = require("../Jwt/Jwt")   
+const { jwttoken } = require("../Jwt/Jwt")
 
-router.post("/orders", jwttoken, async (req, res) => {
+router.post("/orders/:id" , jwttoken , async(req , res)=>{
     try {
-        const { items } = req.body;
-        if (!items || items.length === 0) {
-            return res.status(400).json({
-                message: "Order is not received"
-            });
+         const id = req.params.id;
+         const orderproduct = await PRODUCT.findById(id)
+         if(!orderproduct){
+         return res.status(404).json({message:"product not found"})
+     }
+     const {shippingaddress,paymentMethod,quantity} = req.body
+     const neworder = await ORDER.create({
+     coustomer:req.payload._id,
+     items :[
+        {
+            product : orderproduct._id,
+            name: orderproduct.name,
+            price : orderproduct.price,
+            image :orderproduct.image,   
+            quantity:quantity    
         }
-        let totalAmount = 0;
-        for (const item of items) {
-            const product = await PRODUCT.findById(item.product);
-            if (!product) {
-                return res.status(404).json({
-                    message: "Product is not available"
-                });
-            }
-            const quantity = item.quantity || 1;
-            totalAmount += product.price * quantity;
-        }
-        const order = {
-            ...req.body,
-            coustomer: req.payload._id,
-            totalAmount: totalAmount
-        };
-        const neworder = new ORDER(order);
-        const response = await neworder.save();
-        res.status(201).json({
-            message: "Order successfully",
-            response: response
-        });
+     ],
+      shippingaddress,
+      paymentMethod: paymentMethod || "COD",
+      paymentStatus: "pending",
+      orderStatus: "placed",
+      totalAmount :orderproduct.price*quantity
+   })
+       await neworder.save()
+       res.status(200).json({message:"order placed successfully :",
+       order:neworder
+      })  
     } catch (error) {
-        res.status(500).json({
-            message: "Internal server error",
-            error: error.message
-        });
+           res.status(500).json({message:"internally server error :",
+            error : error.message
+        })  
     }
-});
+})
 
 router.get("/my-orders",jwttoken , async(req , res)=>{
       try {
@@ -54,6 +52,7 @@ router.get("/my-orders",jwttoken , async(req , res)=>{
         res.status(500).json({message:"internal server error " , error:error.message})
       }
 })
+
 router.delete("/order-cancel" ,jwttoken, async(req , res)=>{
      try { 
         const { orderID } = req.body
@@ -84,17 +83,14 @@ router.delete("/order-cancel" ,jwttoken, async(req , res)=>{
         order.orderStatus = "cancelled"
         await order.save()
         res.status(200).json({
-            message:"order is cancel : ",
-            order:order
+         message:"order is cancel : ",
+         order:order
         })
-
-     } catch (error) {  
+       } catch (error) {  
           res.status(200).json({
             message:"internal server error : ",
             error:error.message
         })
      }
 })
-
-
 module.exports = router

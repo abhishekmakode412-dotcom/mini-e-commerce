@@ -3,11 +3,12 @@ const cartSchema = new mongoose.Schema({
     coustumer :{
         type:mongoose.Schema.Types.ObjectId,
         required:true
-    },
+        },
     items:[
         {
             product:{
                 type:mongoose.Schema.Types.ObjectId,
+                ref:'product',
                 required:true
             },
             name: {
@@ -17,7 +18,7 @@ const cartSchema = new mongoose.Schema({
             },
             description: {
                 type: String,
-                required: true,
+            
             },
             price: {
                 type: Number,

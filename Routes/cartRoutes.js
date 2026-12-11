@@ -13,29 +13,30 @@ router.post("/add-to-cart", jwttoken , async(req , res)=>{
             message:"product_ID is required"
         })
        }
-    const product = await PRODUCT.findById({
-        productID:productID,
-        coustomer:req.payload._id
-    })
+    const product = await PRODUCT.findById(productID)
     if(!product){
         return res.status(404).json({message:"product is not available"})
     }
+    console.log(req.payload._id)
     let cart = await CART.findOne({
-        coustomer: req.payload._id
+        coustumer: req.payload._id
      });
      if(!cart){
          cart = new CART({
-        coustomer: req.payload._id,
+          coustumer: req.payload._id,
         items: []
         });
      }
      cart.items.push({
-       name:product.name,
-       price:product.price,
-       image:product.image,
+        product: product._id,
+       name: product.name,
+        description: product.description,
+       price: product.price,
+       image: product.image,
        stock:product.stock
     })
     const response = await cart.save()
+
     res.status(201).json({
         message:"cart add is succesfully",
          response:response
@@ -51,7 +52,7 @@ router.post("/add-to-cart", jwttoken , async(req , res)=>{
 
 router.get("/showall-cart-products" , jwttoken , async(req , res)=>{
    try {
-    const getcart = await CART.find({coustomer : req.payload._id})
+    const getcart = await CART.find({coustumer : req.payload._id})
     if(!getcart){
         return res.status(404).json({
             message:"cart is not added"

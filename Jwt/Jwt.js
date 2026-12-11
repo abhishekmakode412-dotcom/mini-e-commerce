@@ -15,7 +15,7 @@ const  jwttoken =async  (req , res , next)=>{
       req.payload = decode
       next()
    }catch(error){
-         res.status(505).json({
+         res.status(500).json({
           message:"internal server error", 
           error:error.message
            })

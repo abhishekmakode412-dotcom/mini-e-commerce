@@ -9,7 +9,7 @@ const bcrypt = require("bcrypt")
 
 router.post("/signup" , async(req , res)=>{
    try {  
-        const hashpassword = await hashedpassword(req.body.password , 10)
+         const hashpassword = await hashedpassword(req.body.password , 10)
          const userdata = {...req.body , password:hashpassword }
          const  newuserdata = new USER(userdata) 
          const response =  await newuserdata.save()
@@ -32,7 +32,8 @@ router.post("/login" , passport.authenticate('local' , {session : false}),async(
         user :{
             _id:req.user._id,
             name : req.user.name,
-            email:req.user.email
+            email:req.user.email,
+            role:req.user.role
         },
         token : token
      })
