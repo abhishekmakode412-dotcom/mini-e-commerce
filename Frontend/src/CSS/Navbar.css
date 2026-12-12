@@ -1,0 +1,132 @@
+/* Main Navbar */
+.main_nav {
+  width: 100%;
+  min-height: 85px;
+  background: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  gap: 25px;
+  box-sizing: border-box;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo */
+.left_part {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.left_part img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.left_part h2 {
+  font-size: 24px;
+  color: #2563eb;
+  font-weight: 800;
+}
+
+/* Search Box */
+.search_box {
+  display: flex;
+  align-items: center;
+  width: 340px;
+  height: 43px;
+  border: 1px solid #d1d5db;
+  border-radius: 25px;
+  overflow: hidden;
+  background: #f9fafb;
+  transition: 0.3s ease;
+}
+
+.search_box:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.2);
+}
+
+.search_box input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0 15px;
+  font-size: 14px;
+}
+
+.search_box button {
+  height: 100%;
+  width: 48px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search_box button:hover {
+  background: #1d4ed8;
+}
+
+/* Navigation */
+.right_part {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-shrink: 0;
+}
+
+.right_part a {
+  text-decoration: none;
+  color: #333;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: 0.3s;
+}
+
+.right_part a:hover {
+  color: #2563eb;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .main_nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .search_box {
+    order: 3;
+    width: 100%;
+    max-width: 450px;
+  }
+}
+
+@media (max-width: 500px) {
+  .right_part {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .right_part a {
+    font-size: 13px;
+  }
+}

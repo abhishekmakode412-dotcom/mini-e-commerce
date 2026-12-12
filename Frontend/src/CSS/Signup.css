@@ -1,0 +1,145 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap");
+
+.main_box {
+  --page: #12343b;
+  --card: #ffffff;
+  --ink: #14272b;
+  --muted: #5f7478;
+  --field: #f1f5f5;
+  --accent: #f2a93b;
+  --accent-hover: #ffbc55;
+  --focus: #17806d;
+
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(circle at 15% 10%, #1f5a60 0, transparent 45%),
+    var(--page);
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.main_box *,
+.main_box *::before,
+.main_box *::after {
+  box-sizing: border-box;
+}
+
+.head_box,
+.detail_box {
+  width: 100%;
+  max-width: 400px;
+  background: var(--card);
+}
+
+.head_box {
+  padding: 36px 32px 8px;
+  border-radius: 20px 20px 0 0;
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+/* short accent bar under the heading */
+.head_box::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin-top: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.detail_box {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 20px 32px 36px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.45);
+}
+
+.detail_box form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+}
+
+.detail_box input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: var(--field);
+  color: var(--ink);
+  font: 500 1rem "Manrope", system-ui, sans-serif;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.detail_box input::placeholder {
+  color: var(--muted);
+}
+
+.detail_box input:hover {
+  border-color: #c9d8d8;
+}
+
+.detail_box input:focus {
+  outline: none;
+  border-color: var(--focus);
+  background: var(--card);
+}
+
+.btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--ink);
+  font: 800 1rem "Manrope", system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+/* spacing when the button is inside the form */
+.detail_box form .btn {
+  margin-top: 8px;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+  .head_box {
+    padding: 28px 20px 8px;
+  }
+
+  .detail_box {
+    padding: 20px 20px 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail_box input,
+  .btn {
+    transition: none;
+  }
+}

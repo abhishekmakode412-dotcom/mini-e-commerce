@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap");
+
+.home_container {
+  min-height: 100vh;
+  padding-bottom: 48px;
+  background: #f1f5f5;
+  color: #14272b;
+  font-family: "Manrope", system-ui, sans-serif;
+}
+
+.home_container *,
+.home_container *::before,
+.home_container *::after {
+  box-sizing: border-box;
+}
+
+/* scoped so Signup.css .head_box styles don't leak in */
+.home_container .head_box {
+  width: 100%;
+  max-width: none;
+  padding: 40px max(20px, calc((100% - 1100px) / 2)) 72px;
+  border-radius: 0;
+  background: #12343b;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.home_container .head_box::after {
+  content: none;
+}
+
+.home_container .head_box h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+}
+
+.product_show_box {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+  gap: 22px;
+  max-width: 1140px;
+  margin: -36px auto 0;
+  padding: 0 20px;
+}
+
+.product_card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 28px -18px rgba(18, 52, 59, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.product_card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 32px -18px rgba(18, 52, 59, 0.55);
+}
+
+.product_card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  padding: 12px;
+  background: #fff;
+  border-bottom: 1px solid #e3ebeb;
+}
+
+.product_card h3 {
+  margin: 16px 18px 6px;
+  font-size: 1.1rem;
+}
+
+/* first <p> is the price */
+.product_card p {
+  margin: 0 18px 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #17806d;
+}
+
+/* second <p> is the description, limited to 2 lines */
+.product_card p + p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #5f7478;
+}
+
+.product_card button {
+  margin: auto 18px 18px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #f2a93b;
+  color: #14272b;
+  font: 800 0.95rem "Manrope", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.product_card button:hover {
+  background: #ffbc55;
+}
+
+.product_card button:focus-visible {
+  outline: 3px solid #17806d;
+  outline-offset: 2px;
+}
+
+/* "No Products Available" */
+.product_show_box > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 48px 20px;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+  color: #5f7478;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product_card {
+    transition: none;
+  }
+}
