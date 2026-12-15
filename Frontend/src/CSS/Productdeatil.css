@@ -1,0 +1,123 @@
+.product_detail_box {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  max-width: 1000px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* Image */
+.imhg_box {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f5f6fa;
+  border-radius: 16px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.imhg_box img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  transition: transform 0.4s ease;
+}
+
+.imhg_box:hover img {
+  transform: scale(1.06);
+}
+
+/* Details */
+.detail_show {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.proname {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.proprice {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #16a34a;
+  margin: 0;
+}
+
+.prorating {
+  display: inline-block;
+  width: fit-content;
+  padding: 6px 14px;
+  background: #fef3c7;
+  color: #b45309;
+  font-weight: 600;
+  border-radius: 999px;
+  margin: 0;
+}
+
+.prostock {
+  font-size: 1rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* BUY button */
+.btn-box {
+  margin-top: 12px;
+  width: fit-content;
+  padding: 14px 48px;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: center;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.45);
+}
+
+.btn-box:active {
+  transform: translateY(0);
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+  .product_detail_box {
+    flex-direction: column;
+    gap: 28px;
+    margin: 24px 16px;
+    padding: 24px;
+  }
+
+  .proname {
+    font-size: 1.5rem;
+  }
+
+  .btn-box {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

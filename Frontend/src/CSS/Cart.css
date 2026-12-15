@@ -1,0 +1,151 @@
+
+/* Main Cart Container */
+.cart-container {
+  width: 90%;
+  max-width: 1250px;
+  margin: 40px auto;
+  min-height: 70vh;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+.cart-container h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #eeeeee;
+}
+
+/* Cart Products Layout */
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Individual Product Card */
+.cart-item {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: #ffffff;
+  padding: 22px;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.cart-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+  border-color: #d5d5d5;
+}
+
+/* Product Image */
+.cart-item img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  padding: 12px;
+  background: #f8f8f8;
+  border-radius: 12px;
+}
+
+/* Product Details */
+.cart-details {
+  flex: 1;
+}
+
+.cart-item h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+.cart-item p {
+  font-size: 15px;
+  color: #666;
+  margin: 10px 0;
+}
+
+/* Product Price */
+.cart-item .price {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e63946;
+}
+
+/* Stock */
+.cart-item .stock {
+  color: #16803c;
+  font-weight: 600;
+}
+
+/* Empty Cart */
+.cart-empty {
+  text-align: center;
+  padding: 80px 20px;
+  background: #fafafa;
+  border-radius: 14px;
+  color: #777;
+  font-size: 20px;
+}
+
+/* Loading */
+.cart-loading {
+  text-align: center;
+  padding: 100px 20px;
+  font-size: 22px;
+  color: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .cart-container {
+    width: 94%;
+    margin: 25px auto;
+  }
+
+  .cart-container h1 {
+    font-size: 26px;
+  }
+
+  .cart-item {
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .cart-item img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .cart-item h3 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .cart-item img {
+    width: 100%;
+    height: 200px;
+  }
+
+  .cart-item h3 {
+    font-size: 19px;
+  }
+
+  .cart-item p {
+    font-size: 14px;
+  }
+}
